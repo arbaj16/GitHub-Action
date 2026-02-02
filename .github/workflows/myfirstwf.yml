@@ -12,14 +12,14 @@ jobs:
     needs: myfirstjob
     steps:
       #i wanna install httpd package
-      - name: Install httpd
-        run: sudo yum install httpd -y
+      - name: Install apache2
+        run: sudo apt update && sudo apt install apache2 -y
       - name: Start httpd service
-        run: sudo systemctl start httpd
+        run: sudo systemctl start apache2
       - name: Enable httpd service
-        run: sudo systemctl enable httpd
+        run: sudo systemctl enable apache2
       - name: Check httpd status
-        run: sudo systemctl status httpd
+        run: sudo systemctl status apache2
 
   mythirdjob:
     runs-on: ubuntu-latest
@@ -27,4 +27,3 @@ jobs:
     steps:
       - name: Say Goodbye
         run: echo "Goodbye, World!"
-        
